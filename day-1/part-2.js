@@ -14,7 +14,11 @@ const readFile = () => {
 };
 
 const computeLargestNumbers = (data) => {
-  numbers = data.split("\n").map(Number);
+  numbers = data
+    .split("\n")
+    .map((num) => (num !== "" ? Number(num) : null))
+    .filter((num) => num !== null);
+
   for (const num of numbers) {
     hashMap[num] = (hashMap[num] || 0) + 1;
   }
@@ -24,7 +28,8 @@ const computeLargestNumbers = (data) => {
       return { key: Number(key), value: Number(value) };
     })
     .sort((a, b) => b.value - a.value)
-    .slice(0, 3);
+    .slice(1)
+    .slice(-3);
 
   const keys = threeLargest.map((item) => item.key);
 
