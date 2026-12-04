@@ -9,15 +9,27 @@ const readFile = () => {
       console.error(err);
       return;
     }
-    populateHashMap(data);
+    computeLargestNumbers(data);
   });
 };
 
-const populateHashMap = (data) => {
+const computeLargestNumbers = (data) => {
   numbers = data.split("\n").map(Number);
   for (const num of numbers) {
     hashMap[num] = (hashMap[num] || 0) + 1;
   }
+
+  const threeLargest = Object.entries(hashMap)
+    .map(([key, value]) => {
+      return { key: Number(key), value: Number(value) };
+    })
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 3);
+
+  const keys = threeLargest.map((item) => item.key);
+
+  const result = keys.reduce((acc, key) => acc * key, 1);
+  console.log(result);
 };
 
 readFile();
